@@ -37,8 +37,7 @@ pipeline {
         stage('Analyse SonarQube') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=mon-projet-springboot -Dsonar.token=$SONAR_AUTH_TOKEN'
-                }
+                sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=mon-projet-springboot -Dsonar.token=$SONAR_AUTH_TOKEN'                }
             }
         }
 
